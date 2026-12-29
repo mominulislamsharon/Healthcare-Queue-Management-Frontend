@@ -1,13 +1,66 @@
-import { Users, Stethoscope, CalendarCheck, FlaskConical } from "lucide-react";
+"use client";
 
-const stats = [
-  { title: "Total Patients", value: "—", icon: Users },
-  { title: "Total Doctors", value: "—", icon: Stethoscope },
-  { title: "Appointments", value: "—", icon: CalendarCheck },
-  { title: "Lab Orders", value: "—", icon: FlaskConical },
-];
+import { useEffect, useState } from "react";
+import { Users, Stethoscope, CalendarCheck, FlaskConical } from "lucide-react";
+import api from "@/src/lib/api";
+
+interface DashboardStats {
+  totalPatients: number;
+  totalDoctors: number;
+  totalAppointments: number;
+  totalLabOrders: number;
+}
+
+interface ApiResponse {
+  success: boolean;
+  message: string;
+  data: DashboardStats;
+}
 
 export default function DashboardPage() {
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const response = await api.get<ApiResponse>("/dashboard/stats");
+
+        setStats(response.data.data);
+      } catch {
+        setError("Unable to load dashboard statistics.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
+
+  const statCards = [
+    {
+      title: "Total Patients",
+      value: stats?.totalPatients ?? 0,
+      icon: Users,
+    },
+    {
+      title: "Total Doctors",
+      value: stats?.totalDoctors ?? 0,
+      icon: Stethoscope,
+    },
+    {
+      title: "Appointments",
+      value: stats?.totalAppointments ?? 0,
+      icon: CalendarCheck,
+    },
+    {
+      title: "Lab Orders",
+      value: stats?.totalLabOrders ?? 0,
+      icon: FlaskConical,
+    },
+  ];
+
   return (
     <div className="space-y-6">
       <div>
@@ -19,8 +72,14 @@ export default function DashboardPage() {
         </p>
       </div>
 
+      {error && (
+        <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+          {error}
+        </div>
+      )}
+
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map((stat) => {
+        {statCards.map((stat) => {
           const Icon = stat.icon;
 
           return (
@@ -34,8 +93,9 @@ export default function DashboardPage() {
                   <Icon size={21} />
                 </div>
               </div>
+
               <h2 className="mt-4 text-3xl font-bold text-slate-900">
-                {stat.value}
+                {loading ? "..." : stat.value}
               </h2>
             </div>
           );
