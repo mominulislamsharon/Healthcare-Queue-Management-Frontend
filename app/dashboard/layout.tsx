@@ -32,7 +32,17 @@ const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Branches", href: "/dashboard/branches", icon: Users },
   { name: "Doctors", href: "/dashboard/doctors", icon: Stethoscope },
-  { name: "Appointments", href: "/dashboard/appointments", icon: CalendarDays },
+  {
+    name: "Appointments",
+    href: "/dashboard/appointments",
+    icon: CalendarDays,
+    exact: true,
+  },
+  {
+    name: "My Appointments",
+    href: "/dashboard/appointments/my",
+    icon: ClipboardList,
+  },
   { name: "Queue", href: "/dashboard/queue", icon: ClipboardList },
   { name: "Lab Tests", href: "/dashboard/lab", icon: FlaskConical },
   { name: "Audit Logs", href: "/dashboard/audit-logs", icon: FileText },
