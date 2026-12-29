@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Borno Healthcare – Frontend
 
-## Getting Started
+## Demo Credentials
 
-First, run the development server:
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@test.com | 12345678 |
+| Doctor | doctor@test.com | 12345678 |
+
+
+## Live Application
+
+[Add Deployed Frontend URL]
+
+## Project Overview
+
+A responsive healthcare and diagnostic center management application built with Next.js and TypeScript.
+
+## Technology Stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Axios
+- TanStack Query
+- Lucide React
+
+## Features
+
+- Login and patient registration
+- Dashboard
+- Branch listing
+- Doctor listing and search
+- Appointment booking
+- My Appointments
+- Patient queue tracking
+- Queue management
+- Laboratory tests and reports
+- Reception desk
+- Audit logs
+
+## Installation & Setup
+
+### 1. Clone Repository
+
+```bash
+git clone <FRONTEND_GITHUB_URL>
+cd Borno-code-frontend
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Environment Variables
+
+Create `.env.local` in the root directory:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000/api
+```
+
+### 4. Start Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`http://localhost:3000`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Backend Connection
 
-## Learn More
+The frontend communicates with the Backend REST API.
 
-To learn more about Next.js, take a look at the following resources:
+Make sure the backend server is running before using the application.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+Start production server:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Related Repositories
+
+- Backend: https://github.com/mominulislamsharon/Healthcare-Queue-Management-Backend
+
+**Note:** All patient and medical data used in this project are fictional.
