@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   HeartPulse,
+  ClipboardCheck,
 } from "lucide-react";
 
 function getStoredUserName() {
@@ -46,6 +47,11 @@ const navigation = [
   { name: "Queue", href: "/dashboard/queue", icon: ClipboardList },
   { name: "Lab Tests", href: "/dashboard/lab", icon: FlaskConical },
   { name: "Audit Logs", href: "/dashboard/audit-logs", icon: FileText },
+  {
+    name: "Reception Desk",
+    href: "/dashboard/reception",
+    icon: ClipboardCheck,
+  },
 ];
 export default function DashboardLayout({
   children,
