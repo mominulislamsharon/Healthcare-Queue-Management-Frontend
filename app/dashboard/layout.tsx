@@ -52,6 +52,11 @@ const navigation = [
     href: "/dashboard/reception",
     icon: ClipboardCheck,
   },
+  {
+    name: "Manage Queue",
+    href: "/dashboard/queue/manage",
+    icon: ClipboardList,
+  },
 ];
 export default function DashboardLayout({
   children,
