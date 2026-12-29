@@ -18,17 +18,6 @@ import {
   ClipboardCheck,
 } from "lucide-react";
 
-function getStoredUserName() {
-  if (typeof window === "undefined") return "User";
-
-  try {
-    const user = localStorage.getItem("user");
-    return user ? JSON.parse(user).name || "User" : "User";
-  } catch {
-    return "User";
-  }
-}
-
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Branches", href: "/dashboard/branches", icon: Users },
@@ -58,6 +47,7 @@ const navigation = [
     icon: ClipboardList,
   },
 ];
+
 export default function DashboardLayout({
   children,
 }: {
@@ -67,15 +57,28 @@ export default function DashboardLayout({
   const router = useRouter();
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [userName] = useState(() => getStoredUserName());
+  const [userName, setUserName] = useState("User");
 
   useEffect(() => {
     const token = localStorage.getItem("accessToken");
 
     if (!token) {
       router.replace("/login");
+      return;
+    }
+
+    try {
+      const storedUser = localStorage.getItem("user");
+
+      if (storedUser) {
+        const user = JSON.parse(storedUser);
+        setUserName(user.name || "User");
+      }
+    } catch {
+      setUserName("User");
     }
   }, [router]);
+
   const handleLogout = () => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("user");
@@ -102,7 +105,11 @@ export default function DashboardLayout({
             <span>Borno Healthcare</span>
           </div>
 
-          <button onClick={() => setMenuOpen(false)} className="lg:hidden">
+          <button
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close navigation menu"
+            className="lg:hidden"
+          >
             <X />
           </button>
         </div>
@@ -117,7 +124,9 @@ export default function DashboardLayout({
 
             const active =
               pathname === item.href ||
-              (item.href !== "/dashboard" && pathname.startsWith(item.href));
+              (item.href !== "/dashboard" &&
+                !item.exact &&
+                pathname.startsWith(item.href));
 
             return (
               <Link

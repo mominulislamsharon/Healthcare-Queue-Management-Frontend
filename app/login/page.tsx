@@ -56,6 +56,33 @@ export default function LoginPage() {
           <p className="mt-2 text-sm text-slate-500">
             Sign in to access your account
           </p>
+
+          <div className="pt-2">
+            <h1 className="text-blue-600 font-bold">Admin mail or password</h1>
+            <p className="text-red-400">
+              <span className="text-black font-medium">Mail:-</span>{" "}
+              admin@test.com
+            </p>
+
+            <p className="text-red-400">
+              <span className="font-medium text-black">password:-</span>{" "}
+              12345678
+            </p>
+          </div>
+          <div>
+            <h1 className="text-blue-600 font-bold pt-2">
+              Doctor mail or password
+            </h1>
+            <p className="text-red-400">
+              <span className="font-medium text-black">Mail:-</span>
+              doctor@test.com
+            </p>
+
+            <p className="text-red-400">
+              <span className="font-medium text-black">password:-</span>{" "}
+              12345678
+            </p>
+          </div>
         </div>
         <form onSubmit={handleLogin} className="space-y-5">
           <div>

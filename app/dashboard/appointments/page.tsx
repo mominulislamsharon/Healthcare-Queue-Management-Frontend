@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CalendarDays, Clock, UserRound, MapPin } from "lucide-react";
 import api from "@/src/lib/api";
@@ -62,7 +62,7 @@ function getTodayInDhaka(): string {
   }).format(new Date());
 }
 
-export default function AppointmentsPage() {
+function AppointmentsContent() {
   const searchParams = useSearchParams();
 
   const [doctors, setDoctors] = useState<Doctor[]>([]);
@@ -411,7 +411,7 @@ export default function AppointmentsPage() {
           />
 
           <p className="mt-1 text-xs text-slate-500">
-            Choose a date matching the doctor's schedule.
+            Choose a date matching the doctor&apos;s schedule.
           </p>
         </div>
 
@@ -455,5 +455,19 @@ export default function AppointmentsPage() {
         </button>
       </form>
     </div>
+  );
+}
+
+export default function AppointmentsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="p-6 text-sm text-slate-500">
+          Loading appointment booking...
+        </div>
+      }
+    >
+      <AppointmentsContent />
+    </Suspense>
   );
 }

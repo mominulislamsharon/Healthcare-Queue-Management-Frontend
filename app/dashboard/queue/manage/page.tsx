@@ -46,7 +46,7 @@ interface QueueEntry {
   };
 }
 
-function getTodayInDhaka() {
+function getTodayInDhaka(): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Dhaka",
   }).format(new Date());
@@ -55,29 +55,51 @@ function getTodayInDhaka() {
 export default function ManageQueuePage() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [selectedDoctor, setSelectedDoctor] = useState("");
-  const [selectedDate, setSelectedDate] = useState(getTodayInDhaka());
+  const [selectedDate, setSelectedDate] = useState("");
   const [queues, setQueues] = useState<QueueEntry[]>([]);
+
   const [loadingDoctors, setLoadingDoctors] = useState(true);
   const [loadingQueue, setLoadingQueue] = useState(false);
   const [updatingId, setUpdatingId] = useState("");
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  // Set today's date after component mounts
   useEffect(() => {
+    setSelectedDate(getTodayInDhaka());
+  }, []);
+
+  // Load doctors
+  useEffect(() => {
+    let isMounted = true;
+
     const loadDoctors = async () => {
       try {
         const response = await api.get("/doctors");
-        setDoctors(response.data.data || []);
+
+        if (isMounted) {
+          setDoctors(response.data.data || []);
+        }
       } catch {
-        setError("Failed to load doctors");
+        if (isMounted) {
+          setError("Failed to load doctors");
+        }
       } finally {
-        setLoadingDoctors(false);
+        if (isMounted) {
+          setLoadingDoctors(false);
+        }
       }
     };
 
     loadDoctors();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
+  // Fetch queue
   const fetchQueue = async () => {
     if (!selectedDoctor || !selectedDate) {
       setError("Please select a doctor and date");
@@ -97,7 +119,11 @@ export default function ManageQueuePage() {
     } catch (err: unknown) {
       if (typeof err === "object" && err !== null && "response" in err) {
         const apiError = err as {
-          response?: { data?: { message?: string } };
+          response?: {
+            data?: {
+              message?: string;
+            };
+          };
         };
 
         setError(apiError.response?.data?.message || "Failed to load queue");
@@ -109,6 +135,7 @@ export default function ManageQueuePage() {
     }
   };
 
+  // Update queue status
   const updateStatus = async (queueId: string, status: string) => {
     try {
       setUpdatingId(queueId);
@@ -118,11 +145,16 @@ export default function ManageQueuePage() {
       await api.patch(`/queue/${queueId}/status`, { status });
 
       setSuccess(`Queue status updated to ${status}`);
+
       await fetchQueue();
     } catch (err: unknown) {
       if (typeof err === "object" && err !== null && "response" in err) {
         const apiError = err as {
-          response?: { data?: { message?: string } };
+          response?: {
+            data?: {
+              message?: string;
+            };
+          };
         };
 
         setError(apiError.response?.data?.message || "Failed to update status");
@@ -162,6 +194,7 @@ export default function ManageQueuePage() {
           >
             Call Patient
           </button>
+
           <button
             onClick={() => updateStatus(queue.id, "SKIPPED")}
             disabled={updatingId === queue.id}
@@ -183,6 +216,7 @@ export default function ManageQueuePage() {
           >
             Start Consultation
           </button>
+
           <button
             onClick={() => updateStatus(queue.id, "SKIPPED")}
             disabled={updatingId === queue.id}
@@ -223,6 +257,7 @@ export default function ManageQueuePage() {
           <label className="mb-2 block text-sm font-medium text-slate-700">
             Select Doctor
           </label>
+
           <select
             value={selectedDoctor}
             onChange={(event) => {
@@ -233,6 +268,7 @@ export default function ManageQueuePage() {
             className="w-full rounded-lg border border-slate-200 px-3 py-3 text-sm outline-none focus:border-blue-500"
           >
             <option value="">Choose a doctor</option>
+
             {doctors.map((doctor) => (
               <option key={doctor.id} value={doctor.id}>
                 {doctor.user.name} - {doctor.specialization}
@@ -245,6 +281,7 @@ export default function ManageQueuePage() {
           <label className="mb-2 block text-sm font-medium text-slate-700">
             Queue Date
           </label>
+
           <input
             type="date"
             value={selectedDate}
@@ -340,6 +377,7 @@ export default function ManageQueuePage() {
                       <h3 className="font-semibold text-slate-800">
                         {queue.appointment.patient.name}
                       </h3>
+
                       <span
                         className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusStyle(queue.status)}`}
                       >
@@ -356,11 +394,13 @@ export default function ManageQueuePage() {
                         <UserRound size={15} />
                         {queue.doctor.user.name}
                       </span>
+
                       <span className="flex items-center gap-1.5">
                         <Clock size={15} />
                         {queue.appointment.startTime} -{" "}
                         {queue.appointment.endTime}
                       </span>
+
                       <span className="flex items-center gap-1.5">
                         <MapPin size={15} />
                         {queue.branch.name}
